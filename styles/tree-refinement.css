@@ -1,0 +1,9 @@
+/* Final tree: ornaments arrive one at a time, waiting to be placed. */
+.tree-light-btn { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .6s var(--ease), transform .6s var(--ease), box-shadow .3s; }
+.tree-light-btn.show { opacity: 1; pointer-events: auto; transform: none; }
+.tree-light-btn.used { opacity: 0 !important; pointer-events: none !important; }
+.tree-orn.awaiting { z-index: 500 !important; animation: waitingOrnament 3.8s ease-in-out infinite; }
+.tree-orn.awaiting::before { content: "Place me on the tree"; position: absolute; left: 50%; top: calc(100% + 7px); transform: translateX(-50%); white-space: nowrap; padding: 6px 10px; border-radius: 999px;
+  background: rgba(255,253,251,.9); border: 1px solid rgba(216,189,131,.8); color: #69545b; font: 600 9px/1 var(--sans); letter-spacing: .15em; text-transform: uppercase; box-shadow: 0 5px 12px rgba(105,84,91,.15); }
+@keyframes waitingOrnament { 50% { transform: translate(-50%, -50%) translateY(-12px) scale(1.07); } }
+.tree-orn.settling { animation: none; }

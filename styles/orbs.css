@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Day 2 · pastel pearl-glass orbs on gold stands — the charm stays hidden
+   ========================================================================== */
+.mball { width: clamp(78px, 8.8vw, 134px); height: auto; aspect-ratio: 1 / 1.16; }
+.mball-float { display: flex; flex-direction: column; align-items: center; }
+.mball::before { inset: -5% -5% 14% -5%; }
+.mball svg { display: none; }
+
+.orb {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate;
+  /* milky pearl glass: bright centre fading to a soft tinted rim */
+  background:
+    radial-gradient(circle at 36% 30%, #ffffff 0%, rgba(255,255,255,.9) 18%, transparent 46%),
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c1) 55%, #fff) 0%, color-mix(in srgb, var(--c2) 60%, #fff) 52%, color-mix(in srgb, var(--rim) 85%, #fff) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.9),
+    inset 0 -10px 22px color-mix(in srgb, var(--rim) 55%, transparent),
+    inset 0 8px 18px rgba(255,255,255,.8),
+    0 14px 22px -10px color-mix(in srgb, var(--rim) 80%, rgba(105,84,91,.5)),
+    0 0 22px -6px color-mix(in srgb, var(--c1) 90%, transparent);
+}
+/* soft pastel swirls drifting inside the glass */
+.orb-smoke { position: absolute; inset: -18%; border-radius: 50%; pointer-events: none; will-change: transform; }
+.orb-smoke.s1 {
+  background:
+    radial-gradient(ellipse 46% 14% at 38% 44%, color-mix(in srgb, var(--c1) 90%, #fff), transparent 72%),
+    radial-gradient(ellipse 20% 40% at 64% 54%, color-mix(in srgb, var(--c2) 90%, #fff), transparent 72%),
+    radial-gradient(ellipse 40% 12% at 52% 70%, color-mix(in srgb, var(--c3) 90%, #fff), transparent 72%);
+  filter: blur(4px); opacity: .95; animation: orbSpin var(--sp, 14s) linear infinite;
+}
+.orb-smoke.s2 {
+  inset: -4%;
+  background:
+    conic-gradient(from 40deg, transparent 0 12%, color-mix(in srgb, var(--c2) 75%, transparent) 20%, transparent 31%,
+      color-mix(in srgb, var(--c1) 70%, transparent) 46%, transparent 58%, color-mix(in srgb, var(--c3) 75%, transparent) 72%, transparent 84%);
+  -webkit-mask: radial-gradient(circle, #000 16%, rgba(0,0,0,.5) 46%, transparent 68%); mask: radial-gradient(circle, #000 16%, rgba(0,0,0,.5) 46%, transparent 68%);
+  filter: blur(6px); opacity: .8; animation: orbSpin calc(var(--sp, 14s) * .7) linear infinite reverse;
+}
+.orb-smoke.s3 {
+  inset: 12%;
+  background: radial-gradient(ellipse 55% 11% at 50% 50%, rgba(255,255,255,.95), transparent 70%);
+  filter: blur(3px); opacity: .7; animation: orbSpin calc(var(--sp, 14s) * 1.6) linear infinite;
+}
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+/* glass highlights and an iridescent rim */
+.orb-shine {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 28% 16% at 33% 21%, rgba(255,255,255,1), rgba(255,255,255,0) 72%),
+    radial-gradient(ellipse 8% 5% at 70% 30%, rgba(255,255,255,.9), transparent 80%),
+    radial-gradient(ellipse 50% 14% at 50% 90%, rgba(255,255,255,.75), transparent 72%);
+}
+.orb::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 210deg, rgba(255,214,232,.15), rgba(255,214,232,.7), rgba(214,228,255,.7), rgba(220,255,240,.65), rgba(255,240,210,.7), rgba(255,214,232,.15));
+  -webkit-mask: radial-gradient(circle, transparent 64%, #000 74%); mask: radial-gradient(circle, transparent 64%, #000 74%);
+}
+/* gold stand with fine engraved rings */
+.orb-base {
+  display: block; width: 50%; height: 13%; margin-top: -4%; position: relative; z-index: -1;
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(180deg, rgba(90,60,20,.22) 0 1.5px, transparent 1.5px 4px),
+    linear-gradient(90deg, #8a6326 0%, #d8b468 22%, #fff4d2 42%, #ead09a 55%, #b48a45 80%, #7e5a24 100%);
+  box-shadow: 0 6px 8px rgba(105,84,91,.18);
+}
+.mball:hover .mball-float { transform: scale(calc(var(--s) * 1.06)); }
+.mball:hover .orb { box-shadow: inset 0 0 0 1px #fff, inset 0 -10px 22px color-mix(in srgb, var(--rim) 55%, transparent), 0 14px 24px -10px color-mix(in srgb, var(--rim) 80%, rgba(105,84,91,.5)), 0 0 30px 2px color-mix(in srgb, var(--c1) 95%, transparent); }
+
+/* small orbs in the reveal queue */
+.rv-q { width: 46px; height: 54px; display: flex; flex-direction: column; align-items: center; }
+.rv-q .orb-smoke { animation-duration: 9s; }
+
+/* big orb in the reveal: trembles, glows, then dissolves into light */
+.rv-ball { display: flex; flex-direction: column; align-items: center; justify-content: center; inset: 4% 12%; }
+.rv-ball .orb { width: 100%; transition: transform .7s var(--ease), opacity .6s, filter .6s; }
+.rv-ball .orb-base { transition: opacity .5s, transform .6s var(--ease); }
+.rv-ball.wobble .orb { animation: orbTremble .65s ease-in-out; filter: brightness(1.08); }
+@keyframes orbTremble { 20% { transform: rotate(-4deg) scale(1.02); } 45% { transform: rotate(4deg) scale(1.04); } 70% { transform: rotate(-2deg) scale(1.05); } }
+.rv-ball.split .orb { transform: scale(1.35); opacity: 0; filter: blur(8px) brightness(1.4); }
+.rv-ball.split .orb-base { opacity: 0; transform: translateY(14px); }
+.rv-ball .half { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .orb-smoke { animation: none !important; } }

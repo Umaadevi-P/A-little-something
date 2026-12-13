@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Day 7 · postcard with the full letter, centred photo/video stack
+   ========================================================================== */
+
+/* postcard: larger, the letter written across the whole back */
+.pc-card { width: min(980px, 92vw, calc((100vh - 170px) * 1.5)); }
+.pc-back { grid-template-columns: 1fr; padding: clamp(22px, 4%, 44px) clamp(26px, 5%, 56px); }
+.pc-back .pc-divider, .pc-back .pc-addr { display: none; }
+/* letter: one block centred both ways on the card, lines centred */
+.pc-full-letter {
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+  width: 100%; height: 100%; max-width: 82%; margin: 0 auto; text-align: center;
+  overflow: auto; padding: 4px 2px; scrollbar-width: thin; scrollbar-color: rgba(201,141,169,.55) transparent;
+}
+.pc-full-letter .pc-hand { margin: 0 0 .5em; font: 500 clamp(15px, 1.7vw, 22px)/1.38 var(--hand); color: #43343d; }
+.pc-full-letter .pc-hand:first-of-type { font-size: clamp(17px, 1.95vw, 25px); color: #7c3550; }
+.pc-full-letter em { color: #8a3d5a; font-style: italic; font-weight: 600; }
+.pc-full-letter .pc-from { margin: .3em 0 0; text-align: center; font-size: clamp(18px, 2.05vw, 27px); color: #8a3d5a; }
+/* stamp and postmark sit in the top-right corner of the card, clear of the text */
+.pc-corner { position: absolute; top: clamp(14px, 2.4vw, 24px); right: clamp(14px, 2.4vw, 26px); width: clamp(58px, 8vw, 88px); height: clamp(70px, 9.6vw, 106px); pointer-events: none; }
+.pc-stamp-svg { position: absolute; right: 0; top: 0; width: 82%; transform: rotate(3deg); filter: drop-shadow(0 2px 3px rgba(60,40,50,.25));
+  -webkit-mask: radial-gradient(circle 3.2px at 3.5px 3.5px, transparent 98%, #000) -3.5px -3.5px / 8px 8px; mask: radial-gradient(circle 3.2px at 3.5px 3.5px, transparent 98%, #000) -3.5px -3.5px / 8px 8px; }
+.pc-postmark-svg { position: absolute; left: -46%; top: 34%; width: 120%; color: rgba(138,61,90,.5); transform: rotate(-12deg); pointer-events: none; }
+.pc-tip { margin-top: 2px; }
+
+/* photo + video stack: every frame centred, tilted, layered */
+.photo-stack { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+.photo { width: auto; height: auto; max-width: none; max-height: none; padding: 10px 10px 32px; }
+.photo img, .photo video,
+.photo.landscape img, .photo.landscape video {
+  display: block; width: auto; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent;
+  max-width: min(40vw, 400px); max-height: 58vh;
+}
+.photo.landscape img, .photo.landscape video { max-width: min(54vw, 560px); max-height: 50vh; }
+.photo.is-video { box-shadow: 0 26px 50px -18px rgba(60,40,50,.6), 0 0 0 2px rgba(216,189,131,.55); }
+.photo.is-video::after { content: none; }
+
+@media (max-width: 650px) {
+  .pc-card { width: 94vw; aspect-ratio: auto; height: min(78vh, 150vw); }
+  .pc-full-letter .pc-hand { font-size: 14px; }
+  .pc-full-letter .pc-hand:first-of-type { font-size: 15.5px; }
+  .pc-corner { width: 62px; height: 76px; }
+  .photo img, .photo video { max-width: 72vw; max-height: 50vh; }
+  .photo.landscape img, .photo.landscape video { max-width: 82vw; max-height: 40vh; }
+}
