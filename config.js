@@ -4,7 +4,7 @@
    ========================================================================== */
 window.XMAS_CONFIG = {
   FRIEND_NAME: "Krithika",
-  FROM_NAME: "Uma",
+  FROM_NAME: "Umaa",
 
   /* ---- Date-based unlocking (evaluated in this timezone) ---------------- */
   TIMEZONE: "Asia/Kolkata",
@@ -49,7 +49,7 @@ window.XMAS_CONFIG = {
   CHARM_LABELS: { ku: "K♡U", dog: "Puppy", dress: "Dress For Ya", flower: "Snow Flower", panda: "Panda", saturn: "Saturn" },
 
   /* ---- Day 5 ------------------------------------------------------------- */
-  CLAUDE_AUTO_ADVANCE_MS: 50000,
+  CLAUDE_AUTO_ADVANCE_MS: 90000,
   CLAUDE_MESSAGE: "Enjoy your Christmas. Consider that an imperial order.",
 
   /* ---- Audio ------------------------------------------------------------- 
@@ -75,8 +75,8 @@ window.XMAS_CONFIG = {
 
   /* ---- Ornament reveal copy ---------------------------------------------- */
   ORNAMENT_MESSAGE: [
-    "Another little treasure for your Christmas collection.",
-    "Keep coming back. There\u2019s one final surprise waiting for you on the seventh day."
+    "Another ornament made by me for you!",
+    "There\u2019s one final surprise waiting for you on the seventh day."
   ],
   ORNAMENT_MESSAGE_DAY7: [
     "I know you like it, it's from Umaa duhh",
