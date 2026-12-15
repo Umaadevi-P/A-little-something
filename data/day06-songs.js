@@ -40,7 +40,6 @@ const DAY_06_SONGS = [
     artist: "Sia",
     audio: "song/song 2.mp3",
     sticker: "main gift/song 2",
-    volumeBoost: 1.5, // +50% louder than the other tracks
     lyrics: `
       I'll love you forever where we'll have some fun
 
@@ -74,6 +73,7 @@ const DAY_06_SONGS = [
     artist: "Olaf",
     audio: "song/song 4.mp3",
     sticker: "main gift/song 4",
+     volumeBoost: 1.9,
     lyrics: `
       Happy, merry, holly, jolly season's greetings here
   
