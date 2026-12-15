@@ -47,11 +47,6 @@ window.XMAS_CONFIG = {
 
   /* ---- Day 2 charm labels (key = filename before "_charm") -------------- */
   CHARM_LABELS: { ku: "K♡U", dog: "Puppy", dress: "Dress For Ya", flower: "Snow Flower", panda: "Panda", saturn: "Saturn" },
-
-  /* ---- Day 5 ------------------------------------------------------------- */
-  CLAUDE_AUTO_ADVANCE_MS: 90000,
-  CLAUDE_MESSAGE: "Enjoy your Christmas. Consider that an imperial order.",
-
   /* ---- Audio ------------------------------------------------------------- 
      Daily background songs. Put the files in song/ with these names (spaces
      or no spaces both work, e.g. "day 1.mp3" or "day1.mp3"). Until a file
