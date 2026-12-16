@@ -36,6 +36,10 @@ window.XMAS_CONFIG = {
   COVER: "cover_image.png",
   FOLDERS: { song: "song", ornaments: "ornaments", gift: "main gift" },
 
+   /* ---- Day 5 ------------------------------------------------------------- */
+  CLAUDE_AUTO_ADVANCE_MS: 50000,
+  CLAUDE_MESSAGE: "Enjoy your Christmas. Consider that an imperial order.",
+
   /* ---- Day 7 photo sequence ---------------------------------------------
      Leave empty to use every unassigned image in "main gift/" in natural
      numeric order. To force an order, list paths, e.g.
